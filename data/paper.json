@@ -1,0 +1,1331 @@
+{
+ "main": {
+  "ALIGN (B)": {
+   "Driving": {
+    "acc": {
+     "v": 0.86,
+     "h": 0.04
+    },
+    "mce": {
+     "v": 1.05,
+     "h": 0.1
+    }
+   },
+   "Handheld": {
+    "acc": {
+     "v": 0.65,
+     "h": 0.01
+    },
+    "mce": {
+     "v": 1.91,
+     "h": 0.04
+    }
+   },
+   "Manufacturing": {
+    "acc": {
+     "v": 0.8,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 1.16,
+     "h": 0.06
+    }
+   },
+   "Medical": {
+    "acc": {
+     "v": 0.71,
+     "h": 0.03
+    },
+    "mce": {
+     "v": 2.64,
+     "h": 0.38
+    }
+   },
+   "People": {
+    "acc": {
+     "v": 0.65,
+     "h": 0.05
+    },
+    "mce": {
+     "v": 1.2,
+     "h": 0.14
+    }
+   },
+   "Satellite": {
+    "acc": {
+     "v": 0.75,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 1.75,
+     "h": 0.1
+    }
+   }
+  },
+  "CLIP (ViT-L/14)": {
+   "Driving": {
+    "acc": {
+     "v": 0.74,
+     "h": 0.04
+    },
+    "mce": {
+     "v": 1.0,
+     "h": 0.0
+    }
+   },
+   "Handheld": {
+    "acc": {
+     "v": 0.85,
+     "h": 0.01
+    },
+    "mce": {
+     "v": 1.0,
+     "h": 0.0
+    }
+   },
+   "Manufacturing": {
+    "acc": {
+     "v": 0.8,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 1.0,
+     "h": 0.0
+    }
+   },
+   "Medical": {
+    "acc": {
+     "v": 0.97,
+     "h": 0.01
+    },
+    "mce": {
+     "v": 1.0,
+     "h": 0.0
+    }
+   },
+   "People": {
+    "acc": {
+     "v": 0.6,
+     "h": 0.05
+    },
+    "mce": {
+     "v": 1.0,
+     "h": 0.0
+    }
+   },
+   "Satellite": {
+    "acc": {
+     "v": 0.85,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 1.0,
+     "h": 0.0
+    }
+   }
+  },
+  "Gemma 3-4B": {
+   "Driving": {
+    "acc": {
+     "v": 0.92,
+     "h": 0.03
+    },
+    "mce": {
+     "v": 0.61,
+     "h": 0.08
+    }
+   },
+   "Handheld": {
+    "acc": {
+     "v": 0.8,
+     "h": 0.01
+    },
+    "mce": {
+     "v": 1.3,
+     "h": 0.03
+    }
+   },
+   "Manufacturing": {
+    "acc": {
+     "v": 0.91,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 0.74,
+     "h": 0.04
+    }
+   },
+   "Medical": {
+    "acc": {
+     "v": 0.88,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 1.48,
+     "h": 0.22
+    }
+   },
+   "People": {
+    "acc": {
+     "v": 0.74,
+     "h": 0.04
+    },
+    "mce": {
+     "v": 0.91,
+     "h": 0.08
+    }
+   },
+   "Satellite": {
+    "acc": {
+     "v": 0.86,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 1.22,
+     "h": 0.06
+    }
+   }
+  },
+  "LLaVA-1.6 7B": {
+   "Driving": {
+    "acc": {
+     "v": 0.93,
+     "h": 0.03
+    },
+    "mce": {
+     "v": 0.54,
+     "h": 0.07
+    }
+   },
+   "Handheld": {
+    "acc": {
+     "v": 0.38,
+     "h": 0.01
+    },
+    "mce": {
+     "v": 2.51,
+     "h": 0.06
+    }
+   },
+   "Manufacturing": {
+    "acc": {
+     "v": 0.81,
+     "h": 0.03
+    },
+    "mce": {
+     "v": 1.03,
+     "h": 0.09
+    }
+   },
+   "Medical": {
+    "acc": {
+     "v": 0.62,
+     "h": 0.04
+    },
+    "mce": {
+     "v": 3.19,
+     "h": 0.47
+    }
+   },
+   "People": {
+    "acc": {
+     "v": 0.78,
+     "h": 0.04
+    },
+    "mce": {
+     "v": 0.66,
+     "h": 0.07
+    }
+   },
+   "Satellite": {
+    "acc": {
+     "v": 0.82,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 1.36,
+     "h": 0.08
+    }
+   }
+  },
+  "SigLIP (B/16)": {
+   "Driving": {
+    "acc": {
+     "v": 0.8,
+     "h": 0.04
+    },
+    "mce": {
+     "v": 1.09,
+     "h": 0.12
+    }
+   },
+   "Handheld": {
+    "acc": {
+     "v": 0.53,
+     "h": 0.01
+    },
+    "mce": {
+     "v": 2.17,
+     "h": 0.05
+    }
+   },
+   "Manufacturing": {
+    "acc": {
+     "v": 0.71,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 1.16,
+     "h": 0.08
+    }
+   },
+   "Medical": {
+    "acc": {
+     "v": 0.59,
+     "h": 0.03
+    },
+    "mce": {
+     "v": 3.42,
+     "h": 0.55
+    }
+   },
+   "People": {
+    "acc": {
+     "v": 0.58,
+     "h": 0.05
+    },
+    "mce": {
+     "v": 1.14,
+     "h": 0.09
+    }
+   },
+   "Satellite": {
+    "acc": {
+     "v": 0.76,
+     "h": 0.02
+    },
+    "mce": {
+     "v": 1.77,
+     "h": 0.1
+    }
+   }
+  }
+ },
+ "architecture": {
+  "ResNet-101": {
+   "Driving": {
+    "acc": 0.64,
+    "mce": 1.51
+   },
+   "Handheld": {
+    "acc": 0.77,
+    "mce": 1.58
+   },
+   "Manufacturing": {
+    "acc": 0.76,
+    "mce": 1.2
+   },
+   "Medical": {
+    "acc": 0.75,
+    "mce": 2.35
+   },
+   "People": {
+    "acc": 0.61,
+    "mce": 1.15
+   },
+   "Satellite": {
+    "acc": 0.74,
+    "mce": 1.87
+   }
+  },
+  "ResNet-50": {
+   "Driving": {
+    "acc": 0.71,
+    "mce": 1.33
+   },
+   "Handheld": {
+    "acc": 0.73,
+    "mce": 1.71
+   },
+   "Manufacturing": {
+    "acc": 0.66,
+    "mce": 1.4
+   },
+   "Medical": {
+    "acc": 0.75,
+    "mce": 2.51
+   },
+   "People": {
+    "acc": 0.64,
+    "mce": 1.08
+   },
+   "Satellite": {
+    "acc": 0.73,
+    "mce": 1.94
+   }
+  },
+  "ViT-B/16": {
+   "Driving": {
+    "acc": 0.76,
+    "mce": 0.99
+   },
+   "Handheld": {
+    "acc": 0.82,
+    "mce": 1.25
+   },
+   "Manufacturing": {
+    "acc": 0.63,
+    "mce": 1.34
+   },
+   "Medical": {
+    "acc": 0.79,
+    "mce": 2.25
+   },
+   "People": {
+    "acc": 0.6,
+    "mce": 1.09
+   },
+   "Satellite": {
+    "acc": 0.8,
+    "mce": 1.4
+   }
+  },
+  "ViT-B/32": {
+   "Driving": {
+    "acc": 0.83,
+    "mce": 0.99
+   },
+   "Handheld": {
+    "acc": 0.75,
+    "mce": 1.56
+   },
+   "Manufacturing": {
+    "acc": 0.7,
+    "mce": 1.31
+   },
+   "Medical": {
+    "acc": 0.86,
+    "mce": 1.97
+   },
+   "People": {
+    "acc": 0.74,
+    "mce": 0.89
+   },
+   "Satellite": {
+    "acc": 0.76,
+    "mce": 1.6
+   }
+  },
+  "ViT-L/14 (baseline)": {
+   "Driving": {
+    "acc": 0.74,
+    "mce": 1.0
+   },
+   "Handheld": {
+    "acc": 0.86,
+    "mce": 1.0
+   },
+   "Manufacturing": {
+    "acc": 0.78,
+    "mce": 1.0
+   },
+   "Medical": {
+    "acc": 0.97,
+    "mce": 1.0
+   },
+   "People": {
+    "acc": 0.6,
+    "mce": 1.0
+   },
+   "Satellite": {
+    "acc": 0.85,
+    "mce": 1.0
+   }
+  },
+  "ViT-L/14-336": {
+   "Driving": {
+    "acc": 0.78,
+    "mce": 0.85
+   },
+   "Handheld": {
+    "acc": 0.87,
+    "mce": 0.92
+   },
+   "Manufacturing": {
+    "acc": 0.81,
+    "mce": 0.91
+   },
+   "Medical": {
+    "acc": 0.97,
+    "mce": 0.89
+   },
+   "People": {
+    "acc": 0.61,
+    "mce": 0.96
+   },
+   "Satellite": {
+    "acc": 0.86,
+    "mce": 0.96
+   }
+  }
+ },
+ "pretraining": {
+  "CommonPool": {
+   "Driving": {
+    "acc": 0.93,
+    "mce": 0.6
+   },
+   "Handheld": {
+    "acc": 0.92,
+    "mce": 0.82
+   },
+   "Manufacturing": {
+    "acc": 0.91,
+    "mce": 0.64
+   },
+   "Medical": {
+    "acc": 0.91,
+    "mce": 1.28
+   },
+   "People": {
+    "acc": 0.5,
+    "mce": 1.29
+   },
+   "Satellite": {
+    "acc": 0.91,
+    "mce": 0.91
+   }
+  },
+  "DFN2B": {
+   "Driving": {
+    "acc": 0.85,
+    "mce": 0.76
+   },
+   "Handheld": {
+    "acc": 0.93,
+    "mce": 0.75
+   },
+   "Manufacturing": {
+    "acc": 0.95,
+    "mce": 0.5
+   },
+   "Medical": {
+    "acc": 0.86,
+    "mce": 1.68
+   },
+   "People": {
+    "acc": 0.66,
+    "mce": 0.97
+   },
+   "Satellite": {
+    "acc": 0.89,
+    "mce": 1.04
+   }
+  },
+  "DataComp XL": {
+   "Driving": {
+    "acc": 0.89,
+    "mce": 0.72
+   },
+   "Handheld": {
+    "acc": 0.93,
+    "mce": 0.73
+   },
+   "Manufacturing": {
+    "acc": 0.9,
+    "mce": 0.66
+   },
+   "Medical": {
+    "acc": 0.74,
+    "mce": 2.26
+   },
+   "People": {
+    "acc": 0.48,
+    "mce": 1.39
+   },
+   "Satellite": {
+    "acc": 0.88,
+    "mce": 0.94
+   }
+  },
+  "LAION400M": {
+   "Driving": {
+    "acc": 0.89,
+    "mce": 0.75
+   },
+   "Handheld": {
+    "acc": 0.89,
+    "mce": 1.05
+   },
+   "Manufacturing": {
+    "acc": 0.88,
+    "mce": 0.69
+   },
+   "Medical": {
+    "acc": 0.69,
+    "mce": 2.7
+   },
+   "People": {
+    "acc": 0.67,
+    "mce": 0.95
+   },
+   "Satellite": {
+    "acc": 0.85,
+    "mce": 1.19
+   }
+  },
+  "MetaCLIP FullCC": {
+   "Driving": {
+    "acc": 0.63,
+    "mce": 1.56
+   },
+   "Handheld": {
+    "acc": 0.91,
+    "mce": 0.8
+   },
+   "Manufacturing": {
+    "acc": 0.87,
+    "mce": 0.67
+   },
+   "Medical": {
+    "acc": 0.87,
+    "mce": 1.42
+   },
+   "People": {
+    "acc": 0.62,
+    "mce": 1.1
+   },
+   "Satellite": {
+    "acc": 0.89,
+    "mce": 0.86
+   }
+  },
+  "OpenAI (baseline)": {
+   "Driving": {
+    "acc": 0.74,
+    "mce": 1.0
+   },
+   "Handheld": {
+    "acc": 0.86,
+    "mce": 1.0
+   },
+   "Manufacturing": {
+    "acc": 0.78,
+    "mce": 1.0
+   },
+   "Medical": {
+    "acc": 0.97,
+    "mce": 1.0
+   },
+   "People": {
+    "acc": 0.6,
+    "mce": 1.0
+   },
+   "Satellite": {
+    "acc": 0.85,
+    "mce": 1.0
+   }
+  }
+ },
+ "adapt": {
+  "CLIP (ViT-L/14)": {
+   "Driving": {
+    "acc": 0.74,
+    "mce": 1.0
+   },
+   "Handheld": {
+    "acc": 0.85,
+    "mce": 1.0
+   },
+   "Manufacturing": {
+    "acc": 0.8,
+    "mce": 1.0
+   },
+   "Medical": {
+    "acc": 0.97,
+    "mce": 1.0
+   },
+   "People": {
+    "acc": 0.6,
+    "mce": 1.0
+   },
+   "Satellite": {
+    "acc": 0.85,
+    "mce": 1.0
+   }
+  },
+  "Tip-Adapter": {
+   "Driving": {
+    "acc": 0.79,
+    "mce": 0.85
+   },
+   "Handheld": {
+    "acc": 0.88,
+    "mce": 0.91
+   },
+   "Manufacturing": {
+    "acc": 1.0,
+    "mce": 0.55
+   },
+   "Medical": {
+    "acc": 0.98,
+    "mce": 0.81
+   },
+   "People": {
+    "acc": 0.65,
+    "mce": 0.92
+   },
+   "Satellite": {
+    "acc": 0.93,
+    "mce": 0.79
+   }
+  },
+  "MobileCLIP-B": {
+   "Driving": {
+    "acc": 0.78,
+    "mce": 0.93
+   },
+   "Handheld": {
+    "acc": 0.91,
+    "mce": 0.82
+   },
+   "Manufacturing": {
+    "acc": 0.91,
+    "mce": 0.6
+   },
+   "Medical": {
+    "acc": 0.75,
+    "mce": 2.12
+   },
+   "People": {
+    "acc": 0.71,
+    "mce": 0.85
+   },
+   "Satellite": {
+    "acc": 0.86,
+    "mce": 0.94
+   }
+  },
+  "MobileCLIP-S2": {
+   "Driving": {
+    "acc": 0.88,
+    "mce": 0.69
+   },
+   "Handheld": {
+    "acc": 0.88,
+    "mce": 0.95
+   },
+   "Manufacturing": {
+    "acc": 0.88,
+    "mce": 0.65
+   },
+   "Medical": {
+    "acc": 0.78,
+    "mce": 2.07
+   },
+   "People": {
+    "acc": 0.61,
+    "mce": 1.03
+   },
+   "Satellite": {
+    "acc": 0.84,
+    "mce": 1.2
+   }
+  }
+ },
+ "specialists_medical": [
+  {
+   "model": "CLIP (baseline)",
+   "acc": 0.97,
+   "ce": 0.28,
+   "mce": 1.0,
+   "rce": 1.0,
+   "mfr": 1.0
+  },
+  {
+   "model": "BiomedCLIP",
+   "acc": 0.97,
+   "ce": 0.3,
+   "mce": 1.03,
+   "rce": 1.06,
+   "mfr": 1.05
+  },
+  {
+   "model": "PubmedCLIP",
+   "acc": 0.92,
+   "ce": 0.34,
+   "mce": 1.4,
+   "rce": 1.37,
+   "mfr": 1.15
+  },
+  {
+   "model": "XrayCLIP",
+   "acc": 0.4,
+   "ce": 0.69,
+   "mce": 4.48,
+   "rce": 0.51,
+   "mfr": 2.91
+  }
+ ],
+ "specialists_satellite": [
+  {
+   "model": "CLIP (baseline)",
+   "acc": 0.85,
+   "ce": 0.33,
+   "mce": 1.0,
+   "rce": 1.0,
+   "mfr": 1.0
+  },
+  {
+   "model": "CLIP-RSICD",
+   "acc": 0.91,
+   "ce": 0.36,
+   "mce": 1.11,
+   "rce": 22.15,
+   "mfr": 1.14
+  }
+ ],
+ "codan": [
+  {
+   "model": "LLaVA-1.6 7B",
+   "day": {
+    "v": 0.97,
+    "rank": 1
+   },
+   "night": {
+    "v": 0.961,
+    "rank": 1
+   },
+   "drop": {
+    "v": 0.009,
+    "rank": 2
+   },
+   "mce": {
+    "v": 0.71,
+    "rank": 1
+   },
+   "lfp": {
+    "v": 0.017,
+    "rank": 1
+   }
+  },
+  {
+   "model": "CLIP (ViT-L/14)",
+   "day": {
+    "v": 0.924,
+    "rank": 5
+   },
+   "night": {
+    "v": 0.95,
+    "rank": 2
+   },
+   "drop": {
+    "v": -0.026,
+    "rank": 1
+   },
+   "mce": {
+    "v": 1.0,
+    "rank": 2
+   },
+   "lfp": {
+    "v": 0.034,
+    "rank": 2
+   }
+  },
+  {
+   "model": "Gemma 3-4B",
+   "day": {
+    "v": 0.946,
+    "rank": 3
+   },
+   "night": {
+    "v": 0.928,
+    "rank": 3
+   },
+   "drop": {
+    "v": 0.018,
+    "rank": 3
+   },
+   "mce": {
+    "v": 1.082,
+    "rank": 3
+   },
+   "lfp": {
+    "v": 0.037,
+    "rank": 3
+   }
+  },
+  {
+   "model": "SigLIP (B/16)",
+   "day": {
+    "v": 0.953,
+    "rank": 2
+   },
+   "night": {
+    "v": 0.926,
+    "rank": 4
+   },
+   "drop": {
+    "v": 0.027,
+    "rank": 4
+   },
+   "mce": {
+    "v": 1.22,
+    "rank": 4
+   },
+   "lfp": {
+    "v": 0.043,
+    "rank": 4
+   }
+  },
+  {
+   "model": "ALIGN (B)",
+   "day": {
+    "v": 0.931,
+    "rank": 4
+   },
+   "night": {
+    "v": 0.903,
+    "rank": 5
+   },
+   "drop": {
+    "v": 0.028,
+    "rank": 5
+   },
+   "mce": {
+    "v": 1.692,
+    "rank": 5
+   },
+   "lfp": {
+    "v": 0.053,
+    "rank": 5
+   }
+  }
+ ],
+ "llm_sensitivity": [
+  {
+   "domain": "Driving",
+   "rho": 1.0,
+   "ranks": {
+    "LLaVA": {
+     "gpt4o": 1,
+     "llama": 1
+    },
+    "Gemma": {
+     "gpt4o": 2,
+     "llama": 2
+    },
+    "CLIP": {
+     "gpt4o": 3,
+     "llama": 3
+    },
+    "ALIGN": {
+     "gpt4o": 4,
+     "llama": 4
+    },
+    "SigLIP": {
+     "gpt4o": 5,
+     "llama": 5
+    }
+   }
+  },
+  {
+   "domain": "Handheld",
+   "rho": 1.0,
+   "ranks": {
+    "LLaVA": {
+     "gpt4o": 5,
+     "llama": 5
+    },
+    "Gemma": {
+     "gpt4o": 2,
+     "llama": 2
+    },
+    "CLIP": {
+     "gpt4o": 1,
+     "llama": 1
+    },
+    "ALIGN": {
+     "gpt4o": 3,
+     "llama": 3
+    },
+    "SigLIP": {
+     "gpt4o": 4,
+     "llama": 4
+    }
+   }
+  },
+  {
+   "domain": "Manufacturing",
+   "rho": 0.9,
+   "ranks": {
+    "LLaVA": {
+     "gpt4o": 3,
+     "llama": 3
+    },
+    "Gemma": {
+     "gpt4o": 1,
+     "llama": 1
+    },
+    "CLIP": {
+     "gpt4o": 2,
+     "llama": 2
+    },
+    "ALIGN": {
+     "gpt4o": 5,
+     "llama": 4
+    },
+    "SigLIP": {
+     "gpt4o": 4,
+     "llama": 5
+    }
+   }
+  },
+  {
+   "domain": "Medical",
+   "rho": 1.0,
+   "ranks": {
+    "LLaVA": {
+     "gpt4o": 4,
+     "llama": 4
+    },
+    "Gemma": {
+     "gpt4o": 2,
+     "llama": 2
+    },
+    "CLIP": {
+     "gpt4o": 1,
+     "llama": 1
+    },
+    "ALIGN": {
+     "gpt4o": 3,
+     "llama": 3
+    },
+    "SigLIP": {
+     "gpt4o": 5,
+     "llama": 5
+    }
+   }
+  },
+  {
+   "domain": "People",
+   "rho": 1.0,
+   "ranks": {
+    "LLaVA": {
+     "gpt4o": 1,
+     "llama": 1
+    },
+    "Gemma": {
+     "gpt4o": 2,
+     "llama": 2
+    },
+    "CLIP": {
+     "gpt4o": 3,
+     "llama": 3
+    },
+    "ALIGN": {
+     "gpt4o": 5,
+     "llama": 5
+    },
+    "SigLIP": {
+     "gpt4o": 4,
+     "llama": 4
+    }
+   }
+  },
+  {
+   "domain": "Satellite",
+   "rho": 1.0,
+   "ranks": {
+    "LLaVA": {
+     "gpt4o": 3,
+     "llama": 3
+    },
+    "Gemma": {
+     "gpt4o": 2,
+     "llama": 2
+    },
+    "CLIP": {
+     "gpt4o": 1,
+     "llama": 1
+    },
+    "ALIGN": {
+     "gpt4o": 4,
+     "llama": 4
+    },
+    "SigLIP": {
+     "gpt4o": 5,
+     "llama": 5
+    }
+   }
+  }
+ ],
+ "rank_agreement": [
+  {
+   "domain": "Driving",
+   "acc_lfp": -0.9,
+   "mce_lfp": 0.6,
+   "mce_mfr": 0.6
+  },
+  {
+   "domain": "Handheld",
+   "acc_lfp": -0.6,
+   "mce_lfp": 0.6,
+   "mce_mfr": 0.6
+  },
+  {
+   "domain": "Manufacturing",
+   "acc_lfp": -0.9,
+   "mce_lfp": 0.5,
+   "mce_mfr": 0.8
+  },
+  {
+   "domain": "Medical",
+   "acc_lfp": -0.3,
+   "mce_lfp": 0.3,
+   "mce_mfr": 0.4
+  },
+  {
+   "domain": "People",
+   "acc_lfp": -0.7,
+   "mce_lfp": 1.0,
+   "mce_mfr": 0.9
+  },
+  {
+   "domain": "Satellite",
+   "acc_lfp": -0.6,
+   "mce_lfp": 0.9,
+   "mce_mfr": 0.9
+  },
+  {
+   "domain": "Median",
+   "acc_lfp": -0.65,
+   "mce_lfp": 0.6,
+   "mce_mfr": 0.7
+  }
+ ],
+ "lfp_family": [
+  {
+   "family": "Foundation VLMs",
+   "n": 30,
+   "mean": -0.96,
+   "median": -0.98,
+   "weakest": -0.79
+  },
+  {
+   "family": "Architecture variants",
+   "n": 36,
+   "mean": -0.95,
+   "median": -0.98,
+   "weakest": -0.77
+  },
+  {
+   "family": "Pretraining variants",
+   "n": 36,
+   "mean": -0.95,
+   "median": -0.99,
+   "weakest": -0.71
+  },
+  {
+   "family": "Training-free adapter",
+   "n": 6,
+   "mean": -0.95,
+   "median": -1.0,
+   "weakest": -0.85
+  },
+  {
+   "family": "Compressed MobileCLIP",
+   "n": 12,
+   "mean": -0.96,
+   "median": -0.99,
+   "weakest": -0.83
+  },
+  {
+   "family": "All families",
+   "n": 120,
+   "mean": -0.95,
+   "median": -0.99,
+   "weakest": -0.71
+  }
+ ],
+ "violations": [
+  {
+   "llm": "gpt-4o",
+   "total": 0
+  },
+  {
+   "llm": "gpt-4o-mini",
+   "total": 4
+  },
+  {
+   "llm": "gpt-oss (120b)",
+   "total": 2
+  },
+  {
+   "llm": "deepseek-r1 (70b)",
+   "total": 5
+  },
+  {
+   "llm": "gemma3 (27b)",
+   "total": 1
+  },
+  {
+   "llm": "llama3.3 (70b)",
+   "total": 0
+  },
+  {
+   "llm": "llama-4-scout (17b)",
+   "total": 0
+  },
+  {
+   "llm": "mistral (8x7b)",
+   "total": 10
+  },
+  {
+   "llm": "phi4 (14b)",
+   "total": 1
+  },
+  {
+   "llm": "qwen3 (8b)",
+   "total": 3
+  },
+  {
+   "llm": "qwen (110b)",
+   "total": 2
+  }
+ ],
+ "recomputed_main": {
+  "Driving": {
+   "CLIP (ViT-L/14)": {
+    "acc": 0.7425,
+    "mce": 1.0
+   },
+   "SigLIP (B/16)": {
+    "acc": 0.8,
+    "mce": 1.0886
+   },
+   "ALIGN (B)": {
+    "acc": 0.8625,
+    "mce": 1.0454
+   },
+   "LLaVA-1.6 7B": {
+    "acc": 0.9275,
+    "mce": 0.5388
+   },
+   "Gemma 3-4B": {
+    "acc": 0.92,
+    "mce": 0.6057
+   }
+  },
+  "Handheld": {
+   "CLIP (ViT-L/14)": {
+    "acc": 0.8499,
+    "mce": 1.0
+   },
+   "SigLIP (B/16)": {
+    "acc": 0.5328,
+    "mce": 2.1707
+   },
+   "ALIGN (B)": {
+    "acc": 0.6493,
+    "mce": 1.909
+   },
+   "LLaVA-1.6 7B": {
+    "acc": 0.3849,
+    "mce": 2.507
+   },
+   "Gemma 3-4B": {
+    "acc": 0.7956,
+    "mce": 1.2987
+   }
+  },
+  "Manufacturing": {
+   "CLIP (ViT-L/14)": {
+    "acc": 0.7986,
+    "mce": 1.0
+   },
+   "SigLIP (B/16)": {
+    "acc": 0.7089,
+    "mce": 1.1583
+   },
+   "ALIGN (B)": {
+    "acc": 0.7952,
+    "mce": 1.1624
+   },
+   "LLaVA-1.6 7B": {
+    "acc": 0.808,
+    "mce": 1.0322
+   },
+   "Gemma 3-4B": {
+    "acc": 0.9055,
+    "mce": 0.7437
+   }
+  },
+  "Medical": {
+   "CLIP (ViT-L/14)": {
+    "acc": 0.965,
+    "mce": 1.0
+   },
+   "SigLIP (B/16)": {
+    "acc": 0.5925,
+    "mce": 3.4188
+   },
+   "ALIGN (B)": {
+    "acc": 0.7125,
+    "mce": 2.6379
+   },
+   "LLaVA-1.6 7B": {
+    "acc": 0.625,
+    "mce": 3.1867
+   },
+   "Gemma 3-4B": {
+    "acc": 0.8762,
+    "mce": 1.4817
+   }
+  },
+  "People": {
+   "CLIP (ViT-L/14)": {
+    "acc": 0.6,
+    "mce": 1.0
+   },
+   "SigLIP (B/16)": {
+    "acc": 0.5825,
+    "mce": 1.1387
+   },
+   "ALIGN (B)": {
+    "acc": 0.6475,
+    "mce": 1.1956
+   },
+   "LLaVA-1.6 7B": {
+    "acc": 0.775,
+    "mce": 0.6602
+   },
+   "Gemma 3-4B": {
+    "acc": 0.7375,
+    "mce": 0.9086
+   }
+  },
+  "Satellite": {
+   "CLIP (ViT-L/14)": {
+    "acc": 0.8527,
+    "mce": 1.0
+   },
+   "SigLIP (B/16)": {
+    "acc": 0.762,
+    "mce": 1.7747
+   },
+   "ALIGN (B)": {
+    "acc": 0.75,
+    "mce": 1.7456
+   },
+   "LLaVA-1.6 7B": {
+    "acc": 0.8167,
+    "mce": 1.3623
+   },
+   "Gemma 3-4B": {
+    "acc": 0.858,
+    "mce": 1.2216
+   }
+  }
+ }
+}

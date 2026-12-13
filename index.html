@@ -1,168 +1,467 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DeepBench: Domain-Specific Robustness Evaluation of Vision-Language Models</title>
-    <meta name="description" content="DeepBench: A framework for domain-specific robustness evaluation of Vision-Language Models across six real-world application domains.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DeepBench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="DeepBench: domain-specific robustness evaluation of vision-language models. An LLM turns a description of the deployment domain into a corruption set; five VLMs are tested in six domains, with and without labels.">
+<meta property="og:title" content="Domain-Specific Robustness Evaluation of Vision-Language Models">
+<meta property="og:description" content="An LLM picks the corruptions for your deployment domain. Five VLMs, six domains, and a label-free robustness measure.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23175e84'/%3E%3Cpath d='M7 24 13 14l4 6 3-4 5 8z' fill='%23f3ddd1'/%3E%3Ccircle cx='22' cy='10' r='3' fill='%23e8794a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
 </head>
 <body>
-    <header>
-        <div class="header-bg-grid" aria-hidden="true"></div>
-        <div class="header-bg-overlay" aria-hidden="true"></div>
-        <div class="header-content">
-            <h1>Domain-Specific Robustness Evaluation<br><span class="small-of"> of </span><br>Vision-Language Models</h1>
-            <nav class="site-nav" aria-label="Main">
-                <a href="#corruptions-gallery">Corruptions</a>
-                <a href="#usecases">Use Cases</a>
-                <a href="#experiments-llm-selection">RQ1</a>
-                <a href="#experiments">RQ2</a>
-                <a href="#experiments-specialists">RQ3</a>
-                <a href="#experiments-architecture">RQ4</a>
-                <a href="#experiments-pretraining">RQ5</a>
-                <a href="#experiments-correlation">RQ6</a>
-            </nav>
-            <p class="authors">Mario Koddenbrock, Rudolf Hoffmann, David Brodmann, Erik Rodner</p>
-            <p class="affiliations">KI-Werkstatt, University of Applied Sciences (HTW) Berlin, Germany</p>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Deep<span>Bench</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#domains">Domains</a>
+      <a href="#questions">Questions</a>
+      <a href="#q2">Corruption curves</a>
+      <a href="#q7">Without labels</a>
+      <a href="#q8">Real shift</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============================================================ hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">DeepBench · robustness · vision-language models</div>
+          <h1>Domain-Specific Robustness Evaluation <span class="of">of</span> Vision-Language Models</h1>
+          <div class="authors">
+            <div class="names">Mario Koddenbrock, Rudolf Hoffmann, David Brodmann, Erik Rodner</div>
+            <div class="aff">KI-Werkstatt, HTW Berlin, University of Applied Sciences, Germany</div>
+          </div>
+          <p class="status"><b>Under review.</b> A preliminary version appeared at KI 2025 as <a href="https://arxiv.org/abs/2506.23663" target="_blank" rel="noopener">On the Domain Robustness of Contrastive Vision-Language Models</a>.</p>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/ml-lab-htw/deepbench" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+            <span class="btn" aria-disabled="true" title="The preprint is not online yet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Paper (coming soon)</span>
+            <a class="btn" href="https://arxiv.org/abs/2506.23663" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>KI 2025 version</a>
+            <a class="btn" href="#cite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg>Cite</a>
+          </div>
         </div>
-    </header>
-    <main>
-        <section id="graphical-abstract">
-            <h2>Graphical Abstract</h2>
-            <figure class="graphical-abstract-figure">
-                <img src="assets/graphical_abstract.png" alt="Graphical abstract: Overview of DeepBench" />
-                <figcaption>
-                    Overview of DeepBench. (A) The user provides the model and dataset to be analyzed, plus a short, high-level domain description of the application scenario. (B) DeepBench uses this description to select a realistic stress test from a predefined set of corruptions, applying multiple types at varying severity levels to generate perturbed evaluation sets (examples in C). The VLM is evaluated on both supervised metrics (e.g., accuracy, AUC, mCE, rCE) and unsupervised metrics (e.g., label flip probability). (D) Results are aggregated across models and presented in an interactive browser-based frontend for easy comparison and analysis.
-                </figcaption>
-            </figure>
-        </section>
 
-        <section id="highlights">
-            <h2>Highlights</h2>
-            <ul class="highlights-list">
-                <li>DeepBench uses LLMs to automatically generate domain-specific corruptions.</li>
-                <li>We benchmark five VLMs and their variants across six real-world domains.</li>
-                <li>Domain-specific fine-tuning increases clean accuracy but can reduce robustness.</li>
-                <li>Larger ViTs and curated pretraining data yield greater resilience to corruption.</li>
-                <li>Label flip probability provides a reliable, annotation-free robustness proxy.</li>
-            </ul>
-        </section>
+        <figure class="lens" id="lens" aria-label="One example image under one corruption, with the accuracy of the five models on the whole domain at that severity">
+          <div class="lens-img"><img id="lens-img" alt="" width="224" height="224"><span class="px">224 × 224</span></div>
+          <div class="lens-meta">
+            <div class="lens-dom" id="lens-dom">Driving</div>
+            <div class="lens-corr" id="lens-corr">Rain</div>
+            <div class="lens-param" id="lens-param">rain_amount = 0</div>
+            <div class="lens-bars" id="lens-bars"></div>
+          </div>
+          <figcaption class="lens-foot"><span>Accuracy on the whole domain at this severity</span><button type="button" id="lens-toggle" aria-pressed="false">Pause</button></figcaption>
+        </figure>
+      </div>
 
-        <section id="abstract">
-            <h2>Abstract</h2>
-            <p>Robustness evaluation of computer vision and vision-language models (VLMs) remains a critical challenge, particularly when models are deployed in domain-specific settings that differ significantly from their training distributions. While existing benchmarks target generic corruptions or adversarial attacks, they offer limited insight into how models perform under realistic visual conditions, such as lighting variability in handheld photography or anatomical variation in medical imaging. Additionally, the increasing reliance on large pretrained foundation models with opaque data pipelines complicates the analysis of potential failure modes. In this work, we introduce DeepBench, a framework for evaluating domain-specific robustness without requiring labeled data. Given a high-level description of the deployment environment, a large language model (LLM) selects a context-relevant corruption set that simulates expected visual variability. The framework supports both standard accuracy-based metrics and an unsupervised measure of prediction consistency, the label-flip probability (LFP), enabling robustness analysis even in data-scarce applications. We systematically benchmark five popular VLMs—CLIP, SigLIP, ALIGN, LLaVA, and Gemma—across six real-world domains. Our results show that robustness and performance vary significantly by use case: no single model dominates across all domains. These findings underscore the importance of domain-specific evaluation, which captures failure modes that generic robustness benchmarks may overlook. Furthermore, we validate LFP as a reliable proxy for accuracy under corruption, supporting its use in label-free settings. We release our framework as open-source software on <a href="https://github.com/ml-lab-htw/deepbench" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-            <div class="social-links">
-                <a href="https://github.com/ml-lab-htw/deepbench" class="social-link" aria-label="GitHub Repository" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://arxiv.org/abs/2506.23663" class="social-link" aria-label="arXiv Paper" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-file-pdf"></i>
-                </a>
-            </div>
-        </section>
-
-        <section id="corruptions-gallery">
-            <h2>Corruptions</h2>
-            <h3 id="corruption-type-heading"></h3>
-            <p id="corruption-description"></p>
-            <div id="thumbnail-container" class="thumbnail-container">
-                <!-- Thumbnails populated by JS -->
-            </div>
-            <h3>Severity Levels</h3>
-            <div id="large-image-container" class="corruption-images-grid" aria-live="polite"></div>
-        </section>
-
-        <section id="usecases">
-            <h2>Use Cases</h2>
-            <p id="usecases-summary">DeepBench covers six application scenarios—Medical, Driving, Manufacturing, People, Satellite, and Handheld—spanning diverse imaging conditions and robustness challenges. New scenarios can be added by providing a short domain description; an LLM translates it into a tailored set of corruption transformations.</p>
-            <div id="usecases-thumbnail-container" class="thumbnail-container"></div>
-            <div id="usecases-content">
-                <div id="usecases-description"></div>
-                <div id="usecases-images" class="usecases-images-grid"></div>
-            </div>
-        </section>
-
-        <section id="experiments-llm-selection">
-            <h2>RQ1: Can LLMs Generate Consistent and Context-Aware Corruption Strategies?</h2>
-            <p class="exp-summary" data-exp="llm-selection"><strong>Answer:</strong> Across a broad set of open- and closed-source LLMs, corruption strategies remain largely consistent and domain-appropriate. Several models across different sizes and architectures produce fully plausible selections, while others show occasional deviations. Performance does not follow a simple trend with model scale. Among these models, GPT-4o provides fully consistent selections and is used as the reference for downstream robustness experiments. <strong>Setup:</strong> We evaluated corruption-selection behavior across eleven LLMs: closed-source (GPT-4o, GPT-4o-mini), open-source large (GPT-OSS-120B, Qwen2.5-110B, Llama-3.3-70B, DeepSeek-R1-70B), and open-source medium/small (Gemma-3-27B, Llama-4-Scout-17B, Phi-4-14B, Qwen2.5-8B, Mistral-8x7B). Each model produced 10 sampling runs per domain using different seeds. Final corruption sets were obtained by majority vote and checked against domain-specific whitelist/blacklist constraints encoding expert prior knowledge. <strong>Results:</strong> GPT-4o, Llama-3.3-70B, and Llama-4-Scout-17B exhibit zero violations, demonstrating fully domain-consistent behavior. Performance does not correlate with scale: some large models (e.g., DeepSeek-R1-70B) show more violations than mid-size models such as Gemma-3-27B or Phi-4-14B. The mixture-of-experts Mistral-8x7B shows the highest number of violations. Core transforms (Brightness, Contrast, ImageRotation) are selected consistently across domains, while domain-specific choices (e.g., CloudGenerator for Satellite, Rain for Driving) demonstrate contextual adaptation.</p>
-            <div id="rq1-model-thumbnails" class="thumbnail-container"></div>
-            <div class="plot-block">
-                <h3 id="rq1-plot-title">Corruption Selection Frequencies (GPT-4o)</h3>
-                <img id="rq1-heatmap" src="assets/experiments/augmentation_selection/gpt-4o/augmentation_selection_gpt-4o_heatmap_flipped.png" alt="Heatmap of corruption selection frequencies" />
-            </div>
-        </section>
-
-        <section id="experiments">
-            <h2>RQ2: How Robust Are Foundation VLMs to Domain-Specific Corruptions?</h2>
-            <p class="exp-summary" data-exp="main"><strong>Answer:</strong> No single VLM is universally robust. CLIP shows the strongest average corruption robustness, Gemma follows closely, and LLaVA achieves the lowest flip rate. Robustness still varies substantially across domains and corruption types, underscoring the need for domain-specific evaluation. <strong>Setup:</strong> We evaluate five pretrained VLMs (CLIP, SigLIP, ALIGN, LLaVA, Gemma) in zero-shot across six real-world domains, each with its domain-specific corruption set and multiple severity levels. We report balanced accuracy and label flip probability.</p>
-            <div class="experiment" data-exp="main"></div>
-        </section>
-
-        <section id="experiments-specialists">
-            <h2>RQ3: Is Domain-Specific Fine-Tuning Beneficial for Robustness?</h2>
-            <p class="exp-summary" data-exp="specialists"><strong>Answer:</strong> Fine-tuning on a specific domain can boost clean performance on that modality but may reduce robustness to corruptions. <strong>Setup:</strong> We compare general-purpose VLMs to domain-specialized variants in two domains—Medical and Satellite—using their respective corruption sets, reporting clean accuracy and flip-based robustness.</p>
-            <div class="experiment" data-exp="specialists"></div>
-        </section>
-
-        <section id="experiments-architecture">
-            <h2>RQ4: How Does Model Architecture Affect Robustness?</h2>
-            <p class="exp-summary" data-exp="architecture"><strong>Answer:</strong> Transformer-based models with higher capacity tend to show stronger robustness to domain-specific corruptions; smaller patch sizes have mixed effects. <strong>Setup:</strong> We compare CLIP variants across architecture (ResNet vs. ViT), patch size, input resolution, and activation, all trained on the same OpenAI dataset. Models are evaluated across the six domains with their domain-specific corruption sets; we report balanced accuracy and label flip probability per domain and corruption.</p>
-            <div class="experiment" data-exp="architecture"></div>
-        </section>
-
-        <section id="experiments-pretraining">
-            <h2>RQ5: How Does Pretraining Data Influence Robustness?</h2>
-            <p class="exp-summary" data-exp="pretraining"><strong>Answer:</strong> Models pretrained on curated, semantically aligned data generally achieve higher accuracy and enhanced robustness compared to those trained on larger, noisier corpora. However, the OpenAI baseline, while often weaker, can become the top performer when its proprietary training data is highly aligned with the target domain, as seen in People. <strong>Setup:</strong> To isolate the effect of pretraining data, we evaluate CLIP ViT-L/14 models trained on five distinct datasets representing a spectrum of data collection philosophies: LAION-400M (Schuhmann et al., 2021) and MetaCLIP FullCC (Xu et al., 2024) as large-scale, minimally filtered web scrapes; CommonPool and DataComp XL (Gadre et al., 2023) and DFN2B (Fang et al., 2023) as corpora prioritizing high-quality, semantic image-text alignment; and OpenAI (Radford et al., 2021) as a proprietary baseline. All models are evaluated under domain-specific corruption sets across six application domains. <strong>Results:</strong> Curated datasets consistently outperform larger, noisier corpora in both clean accuracy and mean corruption error (mCE). For instance, CommonPool achieves top-tier performance in Driving and Manufacturing, while LAION-400M lags behind with a notable robustness deficit in Medical. A critical exception is People, where the OpenAI baseline surpasses all other models, highlighting that domain-specific alignment of pretraining data can be more decisive than general data quality or scale.</p>
-            <div class="experiment" data-exp="pretraining"></div>
-        </section>
-
-        <section id="experiments-correlation">
-            <h2>RQ6: Can Robustness Be Reliably Evaluated Without Labeled Data?</h2>
-            <p class="exp-summary" data-exp="correlation">
-                <strong>Answer:</strong> Yes, label flip probability (LFP) is a reliable proxy for robustness, correlating strongly with balanced accuracy across all tested domains.
-                <strong>Setup:</strong> We evaluate five pretrained VLMs across six domains using domain-specific corruptions, comparing supervised balanced accuracy (Acc) to unsupervised LFP per corruption and severity, and compute Pearson correlation between Acc and LFP.
-                <strong>Results:</strong> Across all model–domain–corruption combinations, Acc and LFP show a strong inverse correlation (global r ≈ −0.90). Correlations are consistently negative across domains (median r ≈ −0.92) and strongest in Driving and Satellite (r ≈ −0.99), confirming LFP as a robust label-free proxy.
-            </p>
-            <div class="experiment" data-exp="correlation"></div>
-        </section>
-
-        <section id="citation">
-            <h2>How to Cite</h2>
-            <p style="color:#495057; margin-bottom:1rem;">This paper is currently <strong>under review</strong>.</p>
-            <div class="code-block">
-                <button id="copy-cite-btn" type="button" class="copy-button" aria-label="Copy citation" title="Copy citation">Copy</button>
-                <pre><code id="cite-bibtex">@article{koddenbrock2026domain,
-    title={Domain-Specific Robustness Evaluation of Vision-Language Models},
-    author={Koddenbrock, Mario and Hoffmann, Rudolf and Brodmann, David and Rodner, Erik},
-    journal={Available at SSRN 5349659},
-    note={Under review}
-}</code></pre>
-            </div>
-        </section>
-
-        <section id="sources">
-            <h2>Sources</h2>
-            <div id="sources-list"></div>
-        </section>
-
-
-    </main>
-    <div id="lightbox-overlay" role="dialog" aria-label="Enlarged image" aria-hidden="true">
-        <button id="lightbox-close" type="button" aria-label="Close">&times;</button>
-        <img id="lightbox-img" src="" alt="" />
+      <div class="stats">
+        <div class="stat"><b>6</b><span>application domains</span></div>
+        <div class="stat"><b>5</b><span>foundation VLMs, plus variants</span></div>
+        <div class="stat"><b>11</b><span>LLMs tested as corruption selectors</span></div>
+        <div class="stat"><b>120</b><span>model–domain combinations</span></div>
+      </div>
     </div>
-    <div id="coming-soon-overlay" role="dialog" aria-label="Coming soon" aria-hidden="true">
-        <div class="coming-soon-content">
-            <img class="coming-soon-logo" src="assets/deepbench_logo.png" alt="DeepBench logo" />
-            <h2>Coming Soon</h2>
-            <p>We’re polishing this page. Please check back shortly.</p>
+  </section>
+
+  <!-- ======================================================== abstract -->
+  <section id="abstract" class="abstract">
+    <div class="wrap">
+      <div class="eyebrow">Abstract</div>
+      <p>Robustness evaluation of computer vision and vision-language models (VLMs) remains a critical challenge, particularly when models are deployed in domain-specific settings that differ significantly from their training distributions. While existing benchmarks target generic corruptions or adversarial attacks, they offer limited insight into how models perform under realistic visual conditions, such as lighting variability in handheld photography or anatomical variation in medical imaging. Additionally, the increasing reliance on large pretrained foundation models with opaque data pipelines complicates the analysis of potential failure modes. In this work, we introduce DeepBench, a framework for evaluating domain-specific robustness without requiring labeled data. Given a high-level description of the deployment environment, a large language model (LLM) selects a context-relevant corruption set that simulates expected visual variability. The framework supports both standard accuracy-based metrics and an unsupervised measure of prediction consistency, the label-flip probability (LFP), enabling robustness analysis even in data-scarce applications. We systematically benchmark five popular VLMs—CLIP, SigLIP, ALIGN, LLaVA, and Gemma 3—across six real-world domains. Our results show that robustness and performance vary significantly by use case: no single model dominates across all domains, and we report every comparison with bootstrap confidence intervals and per-domain significance tests. These findings underscore the importance of domain-specific evaluation, which captures failure modes that generic robustness benchmarks may overlook. To check that the synthetic corruptions reflect real degradation, we further show that ranking models by their synthetic robustness agrees with ranking them by their accuracy drop under a genuine day-to-night distribution shift. Furthermore, we validate LFP as a practical proxy for accuracy under corruption: it separates robust from non-robust models across domains, although we identify and characterise a failure mode in which over-confident, poorly calibrated errors go undetected. We release our framework as open-source software on <a href="https://github.com/ml-lab-htw/deepbench" target="_blank" rel="noopener">https://github.com/ml-lab-htw/deepbench</a>.</p>
+    </div>
+  </section>
+
+  <!-- ========================================================== method -->
+  <section id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Method</div>
+        <h2>From a domain description to a stress test</h2>
+        <p>The user brings a short description of the deployment domain, a dataset and a model. An LLM picks the corruptions that fit the domain from a fixed list of 17, DeepBench writes them into a configuration file, corrupts every image at a ramp of severities, and scores the model on each corrupted copy.</p>
+      </div>
+      <div class="pipe" aria-label="DeepBench workflow, redrawn from Figure 1 of the paper">
+        <div class="lane user">
+          <h3>User input</h3>
+          <div class="lane-row">
+            <div class="node ghost"></div>
+            <div class="node"><b>Domain description</b><small>"The knee osteoarthritis dataset is sourced from …"</small></div>
+            <div class="node ghost"></div>
+            <div class="node"><b>Dataset</b><small>unlabeled images suffice for LFP</small></div>
+            <div class="node"><b>Vision-language model</b><small>any image → label mapping</small></div>
+          </div>
         </div>
+        <div class="lane db">
+          <h3>DeepBench</h3>
+          <div class="lane-row">
+            <div class="node"><b>Predefined corruptions</b><small>Contrast · Blur · Noise · Rotation · …</small></div>
+            <div class="node"><b>Large language model</b><small>picks a domain-specific subset</small></div>
+            <div class="node"><b>Configuration</b><small>config.toml</small></div>
+            <div class="node"><b>Corruption</b><small>each image at each severity</small></div>
+            <div class="node"><b>Evaluation</b><small>metrics · browser frontend</small></div>
+          </div>
+        </div>
+      </div>
+      <details class="prompt">
+        <summary>The corruption-selection prompt (medical example, Appendix A of the paper)</summary>
+        <pre id="prompt-text">[User]
+You are an expert in data augmentation for deep learning.
+
+I need augmentation recommendations for the following domain:
+"The knee osteoarthritis dataset is sourced from the Osteoarthritis Initiative (OAI) and contains frontal X-ray images of knee joints, showing the bone structure and joint space, which are labeled according to the Kellgren-Lawrence (KL) grading system."
+
+Provide a list of augmentation names with a brief explanation of why each is useful in this domain.
+
+The following augmentations are available:
+- Shadow: Adds synthetic shadows to an image to simulate lighting conditions.
+- PerspectiveTransformation: Warps the image by changing its perspective, as if viewed from a different angle.
+- GridDistortion: Distorts the image by applying a grid-like warping effect, bending specific areas.
+- ImageFlipHorizontal: Flips the image along the vertical axis, mirroring it horizontally.
+- ImageFlipVertical: Flips the image along the horizontal axis, mirroring it vertically.
+- SaltPepperNoise: Adds random white and black dots to the image, mimicking noisy pixels.
+- HistEqualization: Adjusts the image's contrast by redistributing its brightness levels more evenly.
+- Contrast: Alters the difference between light and dark areas to make the image appear more or less vivid.
+- Brightness: Changes the overall lightness or darkness of the image.
+- ImageRotation: Rotates the image by a specified angle, keeping its contents intact.
+- GaussianNoise: Adds random, fine-grained noise following a Gaussian distribution to simulate sensor noise.
+- GridElasticDeformation: Applies a rubber-sheet-like deformation to the image, bending it smoothly.
+- MotionBlur: Blurs the image to simulate movement, as if the camera or object was in motion.
+- GaussianBlur: Smoothens the image by blurring it, reducing fine details or noise.
+- GlobalColourShift: Adjusts the overall color balance of the image, shifting its tones globally.
+- Rain: Adds synthetic raindrop effects or streaks to mimic rainy conditions.
+- CloudGenerator: Overlays or generates cloud-like textures in the image, simulating an overcast sky.
+
+Using these augmentations, provide recommendations in the following format:
+
+Example:
+1. HistEqualization: Enhancing contrast through histogram equalization is crucial for highlighting subtle differences in knee joint structures. This helps the model identify small variations indicative of arthritis progression.
+2. GaussianBlur: Simulates blurring effects that may occur in real-world imaging, helping the model learn to handle reduced detail while still identifying key features.
+3. ImageRotation: Slightly rotating images introduces variability to account for different imaging angles.
+This improves the model's robustness to positional variations in medical scans.
+
+Only output the list of augmentations and explanations without any additional text.
+Now, generate recommendations specific to the domain provided.</pre>
+      </details>
+
+      <div class="metrics">
+        <div class="metric"><h4>Acc <span class="dir">↑</span></h4><div class="f">mean per-class recall</div><p>Balanced accuracy on the clean test set.</p></div>
+        <div class="metric"><h4>mCE <span class="dir">↓ · baseline = 1</span></h4><div class="f">1/|C| Σ<sub>c</sub> ε(f,c) / ε(b,c)</div><p>Error under each corruption c, relative to a baseline model b, averaged over corruptions (Hendrycks and Dietterich).</p></div>
+        <div class="metric"><h4>rCE <span class="dir">↓ · baseline = 1</span></h4><div class="f">1/|C| Σ<sub>c</sub> (ε(f,c) − ε(f)) / (ε(b,c) − ε(b))</div><p>The same ratio for the error added by corruption. Unstable when the baseline barely degrades.</p></div>
+        <div class="metric label-free"><span class="tag">no labels</span><h4>LFP <span class="dir">↓</span></h4><div class="f">E<sub>θ</sub>[ f(c(x,θ)) ≠ f(x) ]</div><p>Label-flip probability: how often a corruption changes the model's own clean prediction.</p></div>
+        <div class="metric label-free"><span class="tag">no labels</span><h4>mFR <span class="dir">↓ · baseline = 1</span></h4><div class="f">FP<sup>f</sup> / FP<sup>baseline</sup></div><p>Mean flip rate relative to the baseline model.</p></div>
+      </div>
     </div>
-    <script src="js/main.js"></script>
+  </section>
+
+  <!-- ========================================================= domains -->
+  <section id="domains">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Six application domains</div>
+        <h2>Where the models are tested</h2>
+        <p>Each domain is a classification task with its own imaging conditions. New domains need only a short description, from which the LLM derives the corruption set.</p>
+      </div>
+      <div class="domains" id="domain-cards"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================= questions -->
+  <section id="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Eight questions</div>
+        <h2>What the experiments answer</h2>
+      </div>
+      <ol class="qlist" id="qlist"></ol>
+    </div>
+  </section>
+
+  <!-- Q1 -->
+  <section class="q" id="q1">
+    <div class="wrap">
+      <div class="q-head"><div class="q-num">1</div><div>
+        <h2>Can LLMs generate consistent and context-aware corruption strategies?</h2>
+        <p class="answer"><b>Answer</b>Yes. Across eleven open- and closed-source LLMs, the corruption sets stay largely consistent and fit their domain. Consistency depends more on model design than on parameter count. GPT-4o selects fully consistently and is the reference for all later experiments.</p>
+      </div></div>
+      <div class="q-body">
+        <div class="two">
+          <div class="panel fig">
+            <h4>How often GPT-4o picks each corruption</h4>
+            <p class="cap">Selections in 10 independent runs per domain. Outlined cells are rules set before the runs: a <span style="color:var(--m-clip);font-weight:700">whitelist</span> of obviously relevant corruptions and a <span style="color:var(--m-llava);font-weight:700">blacklist</span> of implausible ones.</p>
+            <div id="fig-heat" class="heat"></div>
+          </div>
+          <div class="panel">
+            <h4>Rule violations per LLM</h4>
+            <p class="cap">Whitelist and blacklist violations after a majority vote over the 10 runs, summed over the six domains.</p>
+            <div id="fig-viol" class="fig"></div>
+            <p class="note">Scale does not predict consistency: DeepSeek-R1 (70B) violates more rules than Gemma 3 (27B) or Phi-4 (14B), and the mixture-of-experts Mistral (8×7B) violates the most.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h4>Does the choice of LLM change the robustness ranking?</h4>
+          <p class="cap">mCE rank of each VLM (1 = most robust) under corruption sets chosen by GPT-4o and by Llama-3.3-70B, and the Spearman correlation of the two rankings per domain.</p>
+          <div class="tscroll" id="tab-sens"></div>
+          <p class="note">The ranking is unchanged in five domains. In Manufacturing, SigLIP and ALIGN are less than 0.005 mCE apart under both corruption sets and swap places, a tie rather than a disagreement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="q" id="q2">
+    <div class="wrap">
+      <div class="q-head"><div class="q-num">2</div><div>
+        <h2>How robust are foundation VLMs to domain-specific corruptions?</h2>
+        <p class="answer"><b>Answer</b>No single VLM is universally robust. CLIP has the strongest average corruption robustness, Gemma 3 follows closely, and LLaVA has the lowest flip rate. Robustness varies strongly across domains and corruption types.</p>
+      </div></div>
+      <div class="q-body">
+        <div class="lab" id="lab">
+          <div class="lab-ctrl">
+            <div class="seg" id="lab-domain" role="group" aria-label="Domain"></div>
+            <div class="seg" id="lab-metric" role="group" aria-label="Metric">
+              <button type="button" data-m="acc" aria-pressed="true">Accuracy</button>
+              <button type="button" data-m="lfp" aria-pressed="false">Label-flip probability</button>
+            </div>
+          </div>
+          <div class="mlegend" id="lab-legend"></div>
+          <div class="lab-main" style="margin-top:.9rem">
+            <div class="grid-mult" id="lab-grid"></div>
+            <aside class="preview" id="lab-preview" aria-live="polite">
+              <div class="pimg"><img id="pv-img" alt="" width="224" height="224"></div>
+              <div>
+                <div class="pcap" id="pv-cap"></div>
+                <table id="pv-tab"></table>
+              </div>
+            </aside>
+          </div>
+          <p class="lab-note">Hover or tap a panel to see the example image at that severity and every model's score on the whole domain. The image is one example from the domain, corrupted with DeepBench's own functions at the model input size. The curves are the runs behind the paper's main robustness table and its per-domain accuracy figures.</p>
+        </div>
+        <div class="panel">
+          <h4>Clean accuracy and mCE with 95% bootstrap intervals</h4>
+          <p class="cap">mCE is relative to CLIP (ViT-L/14). Shading runs from more robust than CLIP (blue) to less robust (rust). Bold: best per column.</p>
+          <div class="tscroll" id="tab-main"></div>
+          <div class="legend-mce"><span>mCE</span><span class="ramp"></span><span>0.5 · 1.0 · 2.0 and above</span></div>
+          <p class="note">A paired bootstrap confirms the most robust model by mCE in all six domains. Three of the highest-accuracy leads are ties: Gemma 3 vs. CLIP on Satellite, and LLaVA vs. Gemma 3 on Driving and People.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q3 -->
+  <section class="q" id="q3">
+    <div class="wrap">
+      <div class="q-head"><div class="q-num">3</div><div>
+        <h2>Is domain-specific fine-tuning beneficial for robustness?</h2>
+        <p class="answer"><b>Answer</b>Domain specialization gives no consistent robustness benefit and can trade better clean in-domain accuracy for higher corruption sensitivity.</p>
+      </div></div>
+      <div class="q-body two">
+        <div class="panel">
+          <h4>Medical specialists</h4>
+          <p class="cap">CE is the absolute corruption error; mCE, rCE and mFR are relative to the CLIP baseline.</p>
+          <div class="tscroll" id="tab-spec-med"></div>
+          <p class="note">The cost follows how narrow the adaptation corpus is: BiomedCLIP (broad biomedical data) keeps the baseline's accuracy, PubMedCLIP loses a little, and XrayCLIP, trained on one modality, collapses on the seven non-radiographic modalities.</p>
+        </div>
+        <div class="panel">
+          <h4>Satellite specialist</h4>
+          <p class="cap">Same columns, CLIP fine-tuned on remote-sensing captions.</p>
+          <div class="tscroll" id="tab-spec-sat"></div>
+          <p class="note">The rCE of 22.15 is not a 22-fold loss of robustness. CLIP barely degrades on Satellite, so the rCE denominator is close to zero. In absolute terms the corruption error rises from 0.33 to 0.36.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q4 -->
+  <section class="q" id="q4">
+    <div class="wrap">
+      <div class="q-head"><div class="q-num">4</div><div>
+        <h2>How do adaptation and efficient model variants affect robustness?</h2>
+        <p class="answer"><b>Answer</b>Training-free few-shot adaptation improves both clean accuracy and robustness, while efficient distilled models show strongly domain-dependent robustness.</p>
+      </div></div>
+      <div class="q-body">
+        <div class="panel">
+          <h4>Tip-Adapter and MobileCLIP against the CLIP (ViT-L/14) baseline</h4>
+          <p class="cap">Tip-Adapter caches 16 labeled in-domain images per class on top of frozen CLIP, without gradient training; it is the only model here that has seen labeled images from the target domain. Both MobileCLIP variants stay zero-shot.</p>
+          <div class="tscroll" id="tab-adapt"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q5 -->
+  <section class="q" id="q5">
+    <div class="wrap">
+      <div class="q-head"><div class="q-num">5</div><div>
+        <h2>How does model architecture affect robustness?</h2>
+        <p class="answer"><b>Answer</b>Transformer models with higher capacity, and in particular higher input resolution, are more resilient to corruptions. Smaller patches have mixed, task-dependent effects.</p>
+      </div></div>
+      <div class="q-body">
+        <div class="panel">
+          <h4>CLIP architectures, all pretrained by OpenAI on the same data</h4>
+          <p class="cap">mCE relative to ViT-L/14. ViT-L/14 at 336 px has a lower mCE than the 224 px baseline in all six domains.</p>
+          <div class="tscroll" id="tab-arch"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q6 -->
+  <section class="q" id="q6">
+    <div class="wrap">
+      <div class="q-head"><div class="q-num">6</div><div>
+        <h2>How does pretraining data influence robustness?</h2>
+        <p class="answer"><b>Answer</b>Pretraining data strongly affect robustness, but the effect depends on the domain. Neither dataset scale nor curation alone determines robustness.</p>
+      </div></div>
+      <div class="q-body">
+        <div class="panel">
+          <h4>CLIP ViT-L/14 pretrained on six corpora</h4>
+          <p class="cap">mCE relative to the OpenAI model. Curated corpora are often among the strongest, but on Medical the OpenAI model has the highest accuracy and lowest mCE, and on People LAION-400M leads.</p>
+          <div class="tscroll" id="tab-pre"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q7 -->
+  <section class="q" id="q7">
+    <div class="wrap">
+      <div class="q-head"><div class="q-num">7</div><div>
+        <h2>Can robustness be evaluated without labeled data?</h2>
+        <p class="answer"><b>Answer</b>Largely yes. LFP tracks supervised robustness across models and domains, but is less reliable for near-ties and for consistently wrong predictors.</p>
+      </div></div>
+      <div class="q-body">
+        <div class="two">
+          <div class="panel fig">
+            <h4>Accuracy against label-flip probability</h4>
+            <p class="cap" id="scatter-cap">Each point is one model, domain, corruption and severity.</p>
+            <div id="fig-scatter"></div>
+          </div>
+          <div class="panel">
+            <h4>Does LFP rank the models correctly?</h4>
+            <p class="cap">Spearman ρ per domain between the label-free LFP ranking and the supervised rankings, five models per domain.</p>
+            <div class="tscroll" id="tab-rank"></div>
+            <p class="note">The sign is right in all 18 cells, but with five models no p-value falls below 0.017. LFP separates clearly robust from clearly fragile models and resolves near-ties less well; Medical, where the models are most tightly clustered, is the weakest domain.</p>
+          </div>
+        </div>
+        <div class="two">
+          <div class="panel">
+            <h4>The relation holds in every model family</h4>
+            <p class="cap">Within-model correlation between accuracy and LFP, computed per model and domain.</p>
+            <div class="tscroll" id="tab-family"></div>
+          </div>
+          <div class="panel">
+            <h4>When LFP fails</h4>
+            <p class="prose" style="font-size:.95rem">LFP measures consistency, not correctness, so a model that is always wrong in the same way looks stable. Across the 30 model–domain cells this is minor: a median of 2.3% of low-flip images are wrong. It becomes severe once, for LLaVA on Medical, where 37% of images are consistently wrong at a flip rate of 0.00 because the model answers <span class="mono">Breast Mammography Image</span> under every corruption.</p>
+            <p class="prose" style="font-size:.95rem">Such a collapse can be found without labels: the consistently wrong predictions fall into 1.1 of eight classes, against 1.9 when correct. For the contrastive models, the errors LFP misses carry a mean top-1 confidence of 0.78, as high as correct predictions (0.76), so LFP misses exactly the over-confident errors.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q8 -->
+  <section class="q" id="q8">
+    <div class="wrap">
+      <div class="q-head"><div class="q-num">8</div><div>
+        <h2>Are the selected corruptions predictive of a real domain shift?</h2>
+        <p class="answer"><b>Answer</b>Yes. Synthetic corruption robustness predicts the model ranking under a real day-to-night shift (ρ = 0.90), and the label-free LFP ranking agrees equally well.</p>
+      </div></div>
+      <div class="q-body two">
+        <div class="panel fig">
+          <h4>Synthetic rank against real rank</h4>
+          <p class="cap">CODaN: ten object classes photographed by day and at night. Left, the rank by synthetic mCE on the day images; right, the rank by the real day-to-night accuracy drop.</p>
+          <div id="fig-codan"></div>
+        </div>
+        <div class="panel">
+          <h4>Day and night accuracy</h4>
+          <p class="cap">Synthetic mCE and LFP are measured on the day split with the corruptions GPT-4o chose for an outdoor day/night setting. Bracketed numbers: rank within the column.</p>
+          <div class="tscroll" id="tab-codan"></div>
+          <p class="note">The real shift is small (−0.03 to +0.03), but the order is systematic: LLaVA, the most robust model on synthetic corruptions, is barely affected by night, and ALIGN, the least robust, drops the most. With five models the test has little power. Night images are separate photographs, not corrupted day images, so LFP is computed within each split only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ cite -->
+  <section id="cite">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Cite</div>
+        <h2>BibTeX</h2>
+        <p>The journal article is under review. Until it appears, cite it as below, or the KI 2025 conference version.</p>
+      </div>
+      <div class="cite-grid">
+        <div class="code">
+          <div class="lbl">This article</div>
+          <button class="copy" type="button" data-copy="bib-article">Copy</button>
+          <pre id="bib-article">@article{koddenbrock2026domain,
+  title   = {Domain-Specific Robustness Evaluation of
+             Vision-Language Models},
+  author  = {Koddenbrock, Mario and Hoffmann, Rudolf and
+             Brodmann, David and Rodner, Erik},
+  year    = {2026},
+  note    = {Under review}
+}</pre>
+        </div>
+        <div class="code">
+          <div class="lbl">Conference version (KI 2025)</div>
+          <button class="copy" type="button" data-copy="bib-ki">Copy</button>
+          <pre id="bib-ki">@inproceedings{koddenbrock2025domain,
+  title     = {On the Domain Robustness of Contrastive
+               Vision-Language Models},
+  author    = {Koddenbrock, Mario and Hoffmann, Rudolf and
+               Brodmann, David and Rodner, Erik},
+  booktitle = {German Conference on Artificial Intelligence
+               (K{\"u}nstliche Intelligenz)},
+  pages     = {62--76},
+  year      = {2025},
+  organization = {Springer}
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h4>Funding</h4>
+      <p style="margin:0">Funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation), project ApplFM (528483508), and by the Institut für angewandte Forschung Berlin (IFAF), project TrustAdHocAI (TAHAI).</p>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a href="https://github.com/ml-lab-htw/deepbench" target="_blank" rel="noopener">DeepBench code</a></li>
+        <li><a href="https://arxiv.org/abs/2506.23663" target="_blank" rel="noopener">KI 2025 paper on arXiv</a></li>
+        <li>KI-Werkstatt, HTW Berlin, University of Applied Sciences</li>
+      </ul>
+    </div>
+    <img class="dfg" src="assets/img/dfg_funded_en.svg" alt="Funded by the DFG">
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<dialog class="lightbox" id="lightbox"><img alt=""></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="assets/js/app.js?v=1"></script>
 </body>
 </html>

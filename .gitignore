@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+.claude/
+__pycache__/
+docs/PLAN.md
+assets/example_images_original/
+assets/paper_source/
+assets/tables/
+assets/experiments/
+assets/images/
+assets/example_images/
