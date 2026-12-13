@@ -270,10 +270,7 @@ table.t tbody tr:hover td { background: var(--sunk); }
 .preview .pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .preview .pcap { font: 400 .78rem/1.4 var(--font-mono); color: var(--muted); margin-top: .5rem; }
 .preview .pcap b { color: var(--ink); font-weight: 600; }
-.preview table { width: 100%; font-size: .8rem; margin-top: .5rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.preview td { padding: .18rem 0; border-bottom: 1px solid var(--line); }
-.preview td:last-child { text-align: right; font-family: var(--font-mono); }
-.preview i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .35rem; }
+.preview .lens-bars { margin-top: .6rem; }
 .lab-note { font-size: .85rem; color: var(--muted); margin: .9rem 0 0; }
 
 /* ------------------------------------------------------------- other figures */

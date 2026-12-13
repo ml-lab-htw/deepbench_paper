@@ -250,8 +250,17 @@
       $("#pv-img").src = imgPath(d.key, c.key, i);
       $("#pv-img").alt = `${d.name} example under ${c.title} at ${c.parameter} = ${valLabel(c, c.values[i])}`;
       $("#pv-cap").innerHTML = `<b>${c.title}</b> · ${c.parameter} = ${valLabel(c, c.values[i])}<br>${state.metric === "acc" ? "accuracy" : "label-flip probability"} on ${d.name}`;
-      const rows = MODELS.map((m) => [m, c.models[m][state.metric][i]]).sort((a, b) => (state.metric === "acc" ? b[1] - a[1] : a[1] - b[1]));
-      $("#pv-tab").innerHTML = rows.map(([m, v]) => `<tr style="${state.on.has(m) ? "" : "opacity:.45"}"><td><i style="background:${COLOR[m]}"></i>${SHORT[m]}</td><td>${v.toFixed(3)}</td></tr>`).join("");
+      const bars = $("#pv-bars");
+      if (!bars.children.length) for (const m of MODELS) {
+        const row = h("div", { class: "lens-bar" }, `<span class="nm">${SHORT[m]}</span><span class="track"><span class="fill"></span></span><span class="val"></span>`);
+        $(".fill", row).style.background = COLOR[m]; row.dataset.m = m; bars.append(row);
+      }
+      for (const row of bars.children) {
+        const v = c.models[row.dataset.m][state.metric][i];
+        $(".fill", row).style.width = (v * 100).toFixed(1) + "%";
+        $(".val", row).textContent = v.toFixed(2);
+        row.style.opacity = state.on.has(row.dataset.m) ? 1 : .35;
+      }
       grid.querySelectorAll(".mult").forEach((el) => el.classList.toggle("active", el.dataset.key === c.key));
       grid.querySelectorAll(".mult .rule").forEach((r) => r.setAttribute("opacity", 0));
       const active = grid.querySelector(`.mult[data-key="${c.key}"] .rule`);
