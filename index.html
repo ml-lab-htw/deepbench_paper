@@ -161,7 +161,7 @@ Now, generate recommendations specific to the domain provided.</pre>
       </details>
 
       <div class="metrics">
-        <div class="metric"><h4>Acc <span class="dir">↑</span></h4><div class="f">mean per-class recall</div><p>Balanced accuracy on the clean test set.</p></div>
+        <div class="metric"><h4>Clean Acc <span class="dir">↑</span></h4><div class="f">mean per-class recall</div><p>Balanced accuracy on the clean test set.</p></div>
         <div class="metric"><h4>mCE <span class="dir">↓ · baseline = 1</span></h4><div class="f">1/|C| Σ<sub>c</sub> ε(f,c) / ε(b,c)</div><p>Error under each corruption c, relative to a baseline model b, averaged over corruptions (Hendrycks and Dietterich).</p></div>
         <div class="metric"><h4>rCE <span class="dir">↓ · baseline = 1</span></h4><div class="f">1/|C| Σ<sub>c</sub> (ε(f,c) − ε(f)) / (ε(b,c) − ε(b))</div><p>The same ratio for the error added by corruption. Unstable when the baseline barely degrades.</p></div>
         <div class="metric label-free"><span class="tag">no labels</span><h4>LFP <span class="dir">↓</span></h4><div class="f">E<sub>θ</sub>[ f(c(x,θ)) ≠ f(x) ]</div><p>Label-flip probability: how often a corruption changes the model's own clean prediction.</p></div>
