@@ -86,6 +86,7 @@ def test_abstract_matches_paper():
         tex = re.sub(r"\\" + macro + r"(\{\})?", name, tex)
     tex = re.sub(r"\\rev\{", "", tex)
     tex = re.sub(r"\\url\{([^}]*)\}", r"\1", tex).replace("}", "")
-    paper = _plain(tex)
+    # the page drops the closing code-release sentence; the Code button links the repository
+    paper = _plain(tex).replace(" We release our framework as open-source software on https://github.com/ml-lab-htw/deepbench.", "")
     page = _plain(re.search(r'<section id="abstract".*?<p>(.*?)</p>', HTML, re.S).group(1))
     assert page == paper
