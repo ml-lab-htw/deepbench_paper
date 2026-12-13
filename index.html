@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=1">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -350,8 +350,14 @@ Now, generate recommendations specific to the domain provided.</pre>
         <div class="two">
           <div class="panel fig">
             <h4>Accuracy against label-flip probability</h4>
-            <p class="cap" id="scatter-cap">Each point is one model, domain, corruption and severity.</p>
+            <p class="cap">Each point is one model, domain, corruption and severity of the main experiment. Filter to see where the relation holds; points outside the selection stay in gray.</p>
+            <div class="sc-ctrl">
+              <label>Domain <select id="sc-dom"></select></label>
+              <label>Corruption <select id="sc-corr"></select></label>
+            </div>
+            <div class="mlegend" id="sc-legend"></div>
             <div id="fig-scatter"></div>
+            <p class="note" id="sc-stat" aria-live="polite"></p>
           </div>
           <div class="panel">
             <h4>Does LFP rank the models correctly?</h4>
@@ -462,6 +468,6 @@ Now, generate recommendations specific to the domain provided.</pre>
 <dialog class="lightbox" id="lightbox"><img alt=""></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

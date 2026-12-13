@@ -33,7 +33,7 @@ def test_curves_reproduce_main_table():
 
 def test_pooled_correlation_matches_paper():
     assert round(CURVES["pooled_r"], 2) == -0.90
-    assert "Pooled Pearson" in (ROOT / "assets" / "js" / "app.js").read_text()
+    assert "pooled Pearson" in (ROOT / "assets" / "js" / "app.js").read_text()
 
 
 def test_every_corruption_image_exists():

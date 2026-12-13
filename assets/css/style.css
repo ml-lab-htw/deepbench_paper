@@ -162,7 +162,7 @@ section + section { border-top: 1px solid var(--line); }
 .stat span { color: var(--muted); font-size: .95rem; }
 
 /* ----------------------------------------------------------------- abstract */
-.abstract p { font-size: 1.1rem; line-height: 1.7; max-width: 72ch; }
+.abstract p { font-size: 1.1rem; line-height: 1.7; max-width: none; }
 
 /* ----------------------------------------------------------------- pipeline */
 .pipe { display: grid; gap: .9rem; }
@@ -287,6 +287,15 @@ table.t tbody tr:hover td { background: var(--sunk); }
 }
 .tip.on { opacity: 1; }
 .kbd-hint { font-size: .8rem; color: var(--faint); }
+
+.sc-ctrl { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: .55rem; font-size: .86rem; color: var(--muted); }
+.sc-ctrl label { display: inline-flex; align-items: center; gap: .4rem; }
+.sc-ctrl select {
+  font: 500 .86rem/1.2 var(--font-body); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: .3rem .45rem; max-width: 100%;
+}
+#sc-legend { margin-bottom: .3rem; font-size: .82rem; }
+#sc-stat b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; }
 
 /* -------------------------------------------------------------------- cite */
 .cite-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }

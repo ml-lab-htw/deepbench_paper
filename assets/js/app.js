@@ -430,9 +430,30 @@
   function scatter(curves) {
     const pts = [];
     for (const d of curves.domains) for (const c of d.corruptions) for (const m of MODELS) {
-      c.models[m].acc.forEach((a, i) => pts.push({ m, a, l: c.models[m].lfp[i], d: d.name, c: c.title, v: valLabel(c, c.values[i]), p: c.parameter }));
+      c.models[m].acc.forEach((a, i) => pts.push({ m, a, l: c.models[m].lfp[i], d: d.name, ck: c.key, c: c.title, v: valLabel(c, c.values[i]), p: c.parameter }));
     }
-    $("#scatter-cap").textContent = `Each of the ${pts.length.toLocaleString("en")} points is one model, domain, corruption and severity of the main experiment. Pooled Pearson r = −${Math.abs(curves.pooled_r).toFixed(2)}.`;
+    const state = { dom: "all", corr: "all", on: new Set(MODELS) };
+    const selDom = $("#sc-dom"), selCorr = $("#sc-corr");
+    selDom.innerHTML = `<option value="all">All six</option>` + DOMAIN_ORDER.map((d) => `<option>${d}</option>`).join("");
+    const fillCorr = () => {
+      const keys = new Map();
+      for (const d of curves.domains) if (state.dom === "all" || d.name === state.dom) for (const c of d.corruptions) keys.set(c.key, c.title);
+      if (!keys.has(state.corr)) state.corr = "all";
+      selCorr.innerHTML = `<option value="all">All</option>` + [...keys].sort((x, y) => x[1].localeCompare(y[1]))
+        .map(([k, t]) => `<option value="${k}"${k === state.corr ? " selected" : ""}>${t}</option>`).join("");
+    };
+    selDom.addEventListener("change", () => { state.dom = selDom.value; fillCorr(); update(); });
+    selCorr.addEventListener("change", () => { state.corr = selCorr.value; update(); });
+    const leg = $("#sc-legend");
+    for (const m of MODELS) {
+      const b = h("button", { type: "button", "aria-pressed": "true" }, `<i style="background:${COLOR[m]};height:8px;width:8px;border-radius:50%"></i>${SHORT[m]}`);
+      b.addEventListener("click", () => {
+        if (state.on.has(m) && state.on.size > 1) state.on.delete(m); else state.on.add(m);
+        b.setAttribute("aria-pressed", String(state.on.has(m))); update();
+      });
+      leg.append(b);
+    }
+
     const W = 460, H = 330, M = { t: 10, r: 10, b: 38, l: 42 };
     const x = d3.scaleLinear().domain([0, 1]).range([M.l, W - M.r]);
     const y = d3.scaleLinear().domain([0, 1]).range([H - M.b, M.t]);
@@ -444,15 +465,31 @@
     svg.append("g").attr("class", "axis").attr("transform", `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(3));
     svg.append("text").attr("x", (M.l + W) / 2).attr("y", H - 4).attr("text-anchor", "middle").style("fill", "var(--muted)").style("font-size", "12px").text("label-flip probability (no labels needed)");
     svg.append("text").attr("transform", `translate(12,${(H - M.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").style("fill", "var(--muted)").style("font-size", "12px").text("accuracy");
-    svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", (p) => x(p.l)).attr("cy", (p) => y(p.a)).attr("r", 2.1)
-      .style("fill", (p) => COLOR[p.m]).attr("fill-opacity", .5)
-      .on("pointermove", (ev, p) => showTip(ev, `<b>${SHORT[p.m]}</b> · ${p.d}<br>${p.c}, ${p.p} = ${p.v}<br>Acc ${p.a.toFixed(3)} · LFP ${p.l.toFixed(3)}`))
-      .on("pointerleave", hideTip);
-    const leg = svg.append("g").attr("transform", `translate(${W - 118},${M.t + 6})`);
-    MODELS.forEach((m, i) => {
-      leg.append("circle").attr("cx", 4).attr("cy", i * 15).attr("r", 4).style("fill", COLOR[m]);
-      leg.append("text").attr("x", 13).attr("y", i * 15 + 4).style("fill", "var(--ink)").style("font-size", "11.5px").text(SHORT[m]);
-    });
+    const back = svg.append("g"), front = svg.append("g");
+    const tipFor = (ev, p) => showTip(ev, `<b>${SHORT[p.m]}</b> · ${p.d}<br>${p.c}, ${p.p} = ${p.v}<br>Acc ${p.a.toFixed(3)} · LFP ${p.l.toFixed(3)}`);
+
+    const pearson = (ps) => {
+      const n = ps.length; if (n < 3) return null;
+      const ma = d3.mean(ps, (p) => p.a), ml = d3.mean(ps, (p) => p.l);
+      let cov = 0, va = 0, vl = 0;
+      for (const p of ps) { cov += (p.a - ma) * (p.l - ml); va += (p.a - ma) ** 2; vl += (p.l - ml) ** 2; }
+      return va && vl ? cov / Math.sqrt(va * vl) : null;
+    };
+    function update() {
+      const inSel = (p) => (state.dom === "all" || p.d === state.dom) && (state.corr === "all" || p.ck === state.corr) && state.on.has(p.m);
+      const sel = pts.filter(inSel), rest = pts.filter((p) => !inSel(p));
+      back.selectAll("circle").data(rest).join("circle").attr("cx", (p) => x(p.l)).attr("cy", (p) => y(p.a)).attr("r", 1.6)
+        .style("fill", "var(--faint)").attr("fill-opacity", .18);
+      front.selectAll("circle").data(sel).join("circle").attr("cx", (p) => x(p.l)).attr("cy", (p) => y(p.a))
+        .attr("r", sel.length < 400 ? 3 : 2.1).style("fill", (p) => COLOR[p.m]).attr("fill-opacity", sel.length < 400 ? .8 : .5)
+        .on("pointermove", tipFor).on("pointerleave", hideTip);
+      const r = pearson(sel);
+      const all = sel.length === pts.length;
+      $("#sc-stat").innerHTML = all
+        ? `All ${pts.length.toLocaleString("en")} points: pooled Pearson <b>r = −${Math.abs(curves.pooled_r).toFixed(2)}</b>, as in the paper.`
+        : `${sel.length.toLocaleString("en")} points selected: Pearson <b>r = ${r == null ? "–" : (r < 0 ? "−" : "+") + Math.abs(r).toFixed(2)}</b> for this selection, computed here from the plotted points.`;
+    }
+    fillCorr(); update();
   }
 
   // ----------------------------------------------------------------- codan
