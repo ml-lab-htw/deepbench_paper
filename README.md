@@ -1,8 +1,8 @@
 # DeepBench project page
 
 Project page for *Domain-Specific Robustness Evaluation of Vision-Language Models*
-(Koddenbrock, Hoffmann, Brodmann, Rodner; under review). Live at
-https://ml-lab-htw.github.io/deepbench_paper/. The framework itself is at
+(Koddenbrock, Hoffmann, Brodmann, Rodner; under review). Preprint: https://arxiv.org/abs/2612.20727.
+The page is live at https://ml-lab-htw.github.io/deepbench_paper/. The framework itself is at
 https://github.com/ml-lab-htw/deepbench.
 
 The page is static (HTML, CSS, one script using d3 from cdnjs). GitHub Pages serves the

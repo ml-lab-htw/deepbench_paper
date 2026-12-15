@@ -128,8 +128,6 @@ section + section { border-top: 1px solid var(--line); }
 .btn svg { width: 17px; height: 17px; flex: none; }
 .btn:hover { border-color: var(--ink); }
 .btn.primary { background: var(--blue); border-color: var(--blue); color: var(--accent-ink); }
-.btn[aria-disabled="true"] { color: var(--faint); cursor: default; border-style: dashed; }
-.btn[aria-disabled="true"]:hover { border-color: var(--line); }
 
 /* the lens: one example image under one corruption, with the five models' accuracy at that severity */
 .lens {
